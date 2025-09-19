@@ -1,0 +1,38 @@
+{
+  "api_type": "openai",
+  "api_key_env": "OPENAI_API_KEY",
+  "api_key": "",
+  "model1": {
+    "name": "ft-model-1",
+    "endpoint": ""
+  },
+  "model2": {
+    "name": "ft-model-2",
+    "endpoint": ""
+  },
+  "prompt1": "You are given a student's paper introduction. Split it into logical writing steps. For each step, label its type (e.g., describing a real-world phenomenon, reviewing previous research, identifying gap, purpose statement, etc.) and return a JSON list of steps with `type`, `start_index`, `end_index`, and `text`.",
+  "prompt2": "You are given the step-split JSON of a paper introduction. For each of the 19 defined error types, check whether the student committed the error. Return a JSON object mapping each error name to {found: true/false, instances: [{loc:..., excerpt:..., explain:..., suggestion:...}]}. If no instances, return found:false.",
+  "prompt2_check_template": "请判断以下修订是否修复了指定的问题：\n\nError: {error}\n\nOriginal excerpt:\n{orig}\n\nEdited full text:\n{edited}\n\n请以 JSON 格式返回：{\"fixed\": true/false, \"notes\": \"...\"}",
+  "system_role": "You are a helpful academic writing assistant.",
+  "errors": [
+    "问题1: 缺乏背景描述",
+    "问题2: 文献综述不充分",
+    "问题3: 研究空白识别不清",
+    "问题4: 目标陈述模糊",
+    "问题5: 方法描述不明确",
+    "问题6: 逻辑跳跃",
+    "问题7: 论据支持不足",
+    "问题8: 段落衔接差",
+    "问题9: 语法错误",
+    "问题10: 学术风格不足",
+    "问题11: 参考文献格式错误",
+    "问题12: 使用非学术用语",
+    "问题13: 结论陈述过早",
+    "问题14: 数据或证据缺失",
+    "问题15: 术语不一致",
+    "问题16: 表述冗长",
+    "问题17: 重复表述",
+    "问题18: 引用不当",
+    "问题19: 论述偏离主题"
+  ]
+}
